@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Ammu 🌸</title>
+<meta name="claude:search" content="An anime-night friendship letter to a best friend. The reader opens it, reads the message and can shower sakura petals. Starry indigo and pink.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--paper:#fffafc;--ink:#1d1b4b;--rose:#a8327e;--gold:#d98a00;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0b26;--paper:#1c1947;--ink:#eceaff;--rose:#ff8fcf;--gold:#ffbd3d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d0b26;--paper:#1c1947;--ink:#eceaff;--rose:#ff8fcf;--gold:#ffbd3d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.1rem/1.8 "Baloo Tamma 2",system-ui,sans-serif;overflow-x:hidden}
+header{background:radial-gradient(2px 2px at 20% 20%,var(--gold),transparent),radial-gradient(2px 2px at 75% 30%,var(--rose),transparent),radial-gradient(2px 2px at 40% 80%,var(--gold),transparent),radial-gradient(2px 2px at 88% 70%,var(--rose),transparent)}
+main{max-width:36rem;margin:auto;padding:2rem 1.25rem 4rem}
+header{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+h1{font-size:clamp(2.6rem,13vw,4.8rem);line-height:1.15;color:var(--rose);margin:0 0 .5rem;font-weight:800}
+.heart{font-size:5rem;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.15)}30%{transform:scale(1)}}
+button{font:700 1.15rem "Baloo Tamma 2",system-ui,sans-serif;background:var(--rose);color:var(--bg);border:0;border-radius:3rem;padding:.8rem 1.8rem;margin-top:1.5rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+article{background:var(--paper);padding:2rem 1.4rem;border-radius:1.2rem 1.2rem .3rem .3rem;border-top:.6rem dotted var(--gold)}
+article[hidden]{display:none}
+.big{font-size:1.45rem;line-height:1.5;font-weight:700;color:var(--rose)}
+.sign{text-align:right;font-weight:800;color:var(--rose)}
+.center{text-align:center}
+.fall{position:fixed;top:-2rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.heart{animation:none}.fall{display:none}}
+.soft{opacity:0;transform:translateY(1rem);transition:opacity 1s,transform 1s}
+.soft.show{opacity:1;transform:none}
+.pop{position:fixed;pointer-events:none;animation:pop 1s ease-out forwards}
+@keyframes pop{to{transform:translateY(-4rem) scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="heart" aria-hidden="true">🌸</div>
+<h1>Happy Birthday, Ammu!</h1>
+<p>A birthday special from your anime buddy 🎂</p>
+<button id="open">Play episode ▶️</button>
+</header>
+<article id="letter" hidden tabindex="-1">
+<p class="big">Happy birthday, Ammuuu! 🎂🌸</p>
+<p>Today is your special episode, and you are the main character. I hope this new year of your life brings you big dreams, good health and lots of reasons to smile.</p>
+<p>Ammu, I don't say this enough: I'm really, truly glad you exist. 🥺</p><p>It may have started with anime: one more episode, one more plot twist, one more favourite scene. Somewhere along the way, you stopped being just the person I talk to about stories and became part of mine.</p>
+<p>With you, I don't have to act cool or have the right words. I can be silly, confused or quiet, and still feel that I belong. That is rare, and I don't take it lightly.</p><p>I may not say it often, but you make ordinary days feel worth remembering and heavy days easier to carry.</p>
+<p>Life will change. We'll get busy, replies will be late, and we may even fight. I hope we always choose to talk it out and find our way back. The seat next to me is still yours.</p>
+<p>On the days you doubt yourself, remember that you matter, not because of what you do for anyone, but because you're you. You don't have to smile for me. Come as you are, and I'll listen. 🫂</p><p>My birthday wish for you: may you be as happy as you've wished others to be, and may your own story surprise you in beautiful ways.</p>
+<p>If I could give you one gift today, it would be to let you see yourself through my eyes for just a minute. You'd never wonder whether you're enough.</p><p>So thank you. For staying, for listening, for every laugh when one of us needed it, and for being someone I'd miss even on a perfectly good day. 🥹</p><p class="big">You're not a side character in my life, Ammu. You're one of the reasons the story is beautiful. ❤️</p><p class="big center">Best friends, season after season 💫</p>
+<p class="sign">Your anime buddy, Pavan 🍜</p>
+<div class="center"><button id="shower">Birthday shower 🎉</button> <button id="hug">Friend power-up ⚡</button> <button id="music">Music 🎵</button><p class="big" id="hugtext" aria-live="polite"></p></div>
+</article>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function shower(){const f=['🌸','🎈','✨','🎂','🎉'];for(let i=0;i<40;i++){const s=document.createElement('span');s.className='fall';s.setAttribute('aria-hidden','true');s.textContent=f[i%5];s.style.left=Math.random()*95+'vw';s.style.animationDuration=3+Math.random()*3+'s';s.style.animationDelay=Math.random()+'s';s.onanimationend=()=>s.remove();document.body.append(s)}}
+$('open').onclick=()=>{$('letter').hidden=false;shower();$('letter').focus({preventScroll:true});$('letter').scrollIntoView({behavior:'smooth'})};
+$('shower').onclick=shower;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}));document.querySelectorAll('article p:not(#hugtext)').forEach(p=>{p.classList.add('soft');io.observe(p)})}
+addEventListener('click',e=>{if(!e.clientX)return;const s=document.createElement('span');s.className='pop';s.textContent='✨';s.style.left=e.clientX-10+'px';s.style.top=e.clientY-20+'px';s.onanimationend=()=>s.remove();document.body.append(s)});
+$('hug').onclick=()=>{$('hugtext').textContent='⚡ Power-up complete: friendship level MAX!';shower()};
+let ac,timer;
+$('music').onclick=()=>{if(timer){clearInterval(timer);timer=0;ac.close();$('music').textContent='Music 🎵';return}ac=new (window.AudioContext||window.webkitAudioContext)();const n=[523,659,784,880,784,659,587,659];let i=0;const play=()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=n[i++%n.length];g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2)};play();timer=setInterval(play,550);$('music').textContent='Music nillisu 🔇'};
+</script>
+</body>
+</html>
